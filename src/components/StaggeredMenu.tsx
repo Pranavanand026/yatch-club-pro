@@ -75,6 +75,7 @@ export default function StaggeredMenu({ isOpen, onToggle, onFleetOpen, onMembers
     timelineRef.current?.kill()
     const timeline = gsap.timeline()
     timelineRef.current = timeline
+    const offscreenLeft = -window.innerWidth
 
     if (isOpen) {
       gsap.set([prelayer1, prelayer2], { x: '100%' })
@@ -87,7 +88,7 @@ export default function StaggeredMenu({ isOpen, onToggle, onFleetOpen, onMembers
         .to(prelayer1, { x: 0, duration: 0.6, ease: 'power4.out' }, 0)
         .to(prelayer2, { x: 0, duration: 0.6, ease: 'power4.out' }, 0.08)
         .to(panel, { x: 0, duration: 0.8, ease: 'power4.out' }, 0.15)
-        .to([prelayer1, prelayer2], { x: '-100%', duration: 0.5, ease: 'power3.in' }, 0.5)
+        .to([prelayer1, prelayer2], { x: offscreenLeft, duration: 0.5, ease: 'power3.in' }, 0.5)
         .fromTo(
           navLinks,
           { x: -40, opacity: 0 },
