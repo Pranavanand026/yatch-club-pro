@@ -20,11 +20,20 @@ export default function FleetVideo({ videoSrc, name, specs, delay, isOpen }: Fle
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    if (isOpen) {
-      video.play().catch(() => undefined)
-    } else {
-      video.pause()
-    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (isOpen && entry.isIntersecting) {
+          video.play().catch(() => undefined)
+        } else {
+          video.pause()
+        }
+      },
+      { threshold: 0.35 },
+    )
+
+    observer.observe(video)
+    return () => observer.disconnect()
   }, [isOpen])
 
   return (
@@ -38,7 +47,7 @@ export default function FleetVideo({ videoSrc, name, specs, delay, isOpen }: Fle
       <video
         ref={videoRef}
         src={videoSrc}
-        autoPlay
+        preload="metadata"
         loop
         muted
         playsInline

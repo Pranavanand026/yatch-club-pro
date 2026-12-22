@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, type Variants } from 'motion/react'
 
 interface HeroProps {
@@ -33,13 +33,24 @@ const headlineLines = [
 
 export default function Hero({ fleetOpen, menuOpen }: HeroProps) {
   const [scrolled, setScrolled] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 100)
+    const video = videoRef.current
+    const handleScroll = () => {
+      const pastHero = window.scrollY > window.innerHeight * 0.75
+      setScrolled(window.scrollY > 100)
+      if (!video) return
+      if (pastHero || fleetOpen || menuOpen) {
+        video.pause()
+      } else {
+        video.play().catch(() => {})
+      }
+    }
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [fleetOpen, menuOpen])
 
   return (
     <>
@@ -56,6 +67,7 @@ export default function Hero({ fleetOpen, menuOpen }: HeroProps) {
         }}
       >
         <video
+          ref={videoRef}
           src="/videos/hero-bg.mp4"
           autoPlay
           loop
