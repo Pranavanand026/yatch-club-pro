@@ -79,8 +79,8 @@ export default function FleetOverlay({ isOpen, onClose }: FleetOverlayProps) {
             animate={{ opacity: 1, y: 0, transition: { delay: 0.5 } }}
             style={{
               position: 'fixed',
-              top: 32,
-              right: 32,
+              top: 'calc(32px + env(safe-area-inset-top, 0px))',
+              right: 'calc(32px + env(safe-area-inset-right, 0px))',
               zIndex: 120,
               border: '1px solid rgba(255,255,255,0.2)',
               borderRadius: 100,

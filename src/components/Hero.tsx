@@ -155,7 +155,7 @@ export default function Hero({ fleetOpen, menuOpen }: HeroProps) {
           <div
             style={{
               position: 'absolute',
-              bottom: 40,
+              bottom: 'calc(40px + env(safe-area-inset-bottom, 0px))',
               left: '50%',
               transform: 'translateX(-50%)',
               display: 'flex',
@@ -189,8 +189,8 @@ export default function Hero({ fleetOpen, menuOpen }: HeroProps) {
         className="glass-mid"
         style={{
           position: 'fixed',
-          bottom: 32,
-          right: 32,
+          bottom: 'calc(32px + env(safe-area-inset-bottom, 0px))',
+          right: 'calc(32px + env(safe-area-inset-right, 0px))',
           zIndex: 50,
           padding: 'clamp(12px, 1.2vw, 16px) clamp(24px, 3vw, 40px)',
           fontSize: 'clamp(11px, 1vw, 14px)',

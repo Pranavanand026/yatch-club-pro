@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import RippleTrail from './components/RippleTrail'
@@ -28,8 +28,35 @@ export default function App() {
   const [membershipOpen, setMembershipOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
 
+  const anyOverlayOpen = menuOpen || fleetOpen || blogOpen || journeysOpen || membershipOpen || aboutOpen
+
+  useEffect(() => {
+    document.body.style.overflow = anyOverlayOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [anyOverlayOpen])
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      if (aboutOpen) setAboutOpen(false)
+      else if (blogOpen) setBlogOpen(false)
+      else if (journeysOpen) setJourneysOpen(false)
+      else if (membershipOpen) setMembershipOpen(false)
+      else if (fleetOpen) setFleetOpen(false)
+      else if (menuOpen) setMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [aboutOpen, blogOpen, journeysOpen, membershipOpen, fleetOpen, menuOpen])
+
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        SKIP TO CONTENT
+      </a>
       <Header
         menuOpen={menuOpen}
         onBlogOpen={() => setBlogOpen(true)}
@@ -53,7 +80,7 @@ export default function App() {
 
       <div style={{ position: 'relative', zIndex: 25 }}>
         <div style={{ height: '100vh' }} />
-        <div style={{ backgroundColor: 'var(--bg-base)' }}>
+        <div id="main-content" tabIndex={-1} style={{ backgroundColor: 'var(--bg-base)' }}>
           <BrandManifesto />
           <Experiences />
           <YachtSpecs />

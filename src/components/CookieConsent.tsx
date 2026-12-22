@@ -14,8 +14,8 @@ export default function CookieConsent() {
           className="glass-mid"
           style={{
             position: 'fixed',
-            bottom: 24,
-            left: 24,
+            bottom: 'calc(24px + env(safe-area-inset-bottom, 0px))',
+            left: 'calc(24px + env(safe-area-inset-left, 0px))',
             zIndex: 999,
             borderRadius: 4,
             padding: '20px 24px',

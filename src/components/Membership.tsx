@@ -47,6 +47,9 @@ export default function Membership() {
     <section
       style={{
         backgroundColor: 'var(--bg-base)',
+        width: '100%',
+        maxWidth: 1600,
+        margin: '0 auto',
         padding: 'clamp(80px, 10vw, 140px) clamp(24px, 6vw, 96px)',
       }}
     >

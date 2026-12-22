@@ -24,6 +24,9 @@ export default function Footer() {
         style={{
           position: 'relative',
           zIndex: 10,
+          width: '100%',
+          maxWidth: 1600,
+          margin: '0 auto',
           padding: 'clamp(64px, 8vw, 100px) clamp(24px, 6vw, 96px)',
         }}
       >
@@ -53,7 +56,7 @@ export default function Footer() {
                   key={link}
                   href="#"
                   onClick={(event) => event.preventDefault()}
-                  style={{ fontSize: 9, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.4)', textDecoration: 'none' }}
+                  style={{ fontSize: 9, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.4)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
                   onMouseEnter={(event) => { event.currentTarget.style.color = 'rgba(255,255,255,0.85)' }}
                   onMouseLeave={(event) => { event.currentTarget.style.color = 'rgba(255,255,255,0.4)' }}
                 >
@@ -73,7 +76,7 @@ export default function Footer() {
                   key={service}
                   href="#"
                   onClick={(event) => event.preventDefault()}
-                  style={{ fontSize: 9, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.4)', textDecoration: 'none' }}
+                  style={{ fontSize: 9, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.4)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
                   onMouseEnter={(event) => { event.currentTarget.style.color = 'rgba(255,255,255,0.85)' }}
                   onMouseLeave={(event) => { event.currentTarget.style.color = 'rgba(255,255,255,0.4)' }}
                 >
@@ -105,7 +108,7 @@ export default function Footer() {
                 key={item}
                 href="#"
                 onClick={(event) => event.preventDefault()}
-                style={{ fontSize: 8, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.25)', textDecoration: 'none' }}
+                style={{ fontSize: 8, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.25)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
               >
                 {item}
               </a>

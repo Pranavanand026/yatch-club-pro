@@ -11,7 +11,7 @@ const modules = [
 
 export default function Academy() {
   return (
-    <section id="academy" style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
+    <section id="academy" className="viewport-section" style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
       <video
         src="/videos/academy-bg.mp4"
         autoPlay
@@ -21,7 +21,7 @@ export default function Academy() {
         style={{ position: 'absolute', inset: 0, opacity: 1, width: '100%', height: '100%', objectFit: 'cover' }}
       />
 
-      <div style={{ position: 'relative', zIndex: 10, padding: 'clamp(80px, 10vw, 140px) clamp(24px, 6vw, 96px)' }}>
+      <div style={{ position: 'relative', zIndex: 10, width: '100%', maxWidth: 1600, margin: '0 auto', padding: 'clamp(80px, 10vw, 140px) clamp(24px, 6vw, 96px)' }}>
         <div style={{ marginBottom: 60 }}>
           <div style={{ fontSize: 10, letterSpacing: '0.3em', color: 'rgba(147,197,253,0.85)', marginBottom: 16 }}>
             YORCH ACADEMY

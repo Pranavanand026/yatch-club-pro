@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 
 export default function BrandManifesto() {
   return (
-    <section style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
+    <section className="viewport-section" style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}>
       <video
         src="/videos/manifesto-bg.mp4"
         autoPlay
@@ -20,6 +20,9 @@ export default function BrandManifesto() {
           alignItems: 'center',
           justifyContent: 'flex-end',
           minHeight: '100vh',
+          width: '100%',
+          maxWidth: 1600,
+          margin: '0 auto',
           padding: 'clamp(80px, 10vw, 140px) clamp(24px, 6vw, 96px)',
         }}
       >

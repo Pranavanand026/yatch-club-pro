@@ -70,6 +70,7 @@ export default function MembershipPage({ isOpen, onClose }: MembershipPageProps)
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          className="page-overlay"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
